@@ -46,3 +46,9 @@ def calculate_net_refund(item_price_cents: int, previous_refunds_cents: int, is_
 
     net_minus_previous = net - previous_refunds_cents
     return max(0, min(net_minus_previous, max_refundable))
+
+
+# --- stage: check_handoff_criteria ---
+@helper("Determines if the ticket must be escalated to the team.")
+def check_handoff_criteria(is_safety_incident: bool, is_legal_threat: bool, is_dispute: bool, returns_in_90_days: int) -> bool:
+    return is_safety_incident or is_legal_threat or is_dispute or returns_in_90_days > 3
