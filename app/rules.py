@@ -17,3 +17,19 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         HELPERS[fn.__name__] = {"fn": fn, "doc": doc}
         return fn
     return wrap
+
+import datetime  # noqa: E402,F401
+import math  # noqa: E402,F401
+
+
+# --- stage: determine_return_eligibility ---
+@helper("Returns the policy category based on time elapsed and defect status.")
+def determine_return_eligibility(days_since_delivery: int, is_defective: bool) -> str:
+    if is_defective and days_since_delivery <= 365:
+        return "replacement_or_refund"
+    elif days_since_delivery <= 30:
+        return "full_refund"
+    elif 31 <= days_since_delivery <= 60:
+        return "store_credit_or_exchange"
+    else:
+        return "denied"
