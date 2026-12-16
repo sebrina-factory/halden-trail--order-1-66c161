@@ -33,3 +33,16 @@ def determine_return_eligibility(days_since_delivery: int, is_defective: bool) -
         return "store_credit_or_exchange"
     else:
         return "denied"
+
+
+# --- stage: calculate_net_refund ---
+@helper("Calculates the final refund amount after applying label fees and previous deductions.")
+def calculate_net_refund(item_price_cents: int, previous_refunds_cents: int, is_halden_error: bool) -> int:
+    max_refundable = item_price_cents - previous_refunds_cents
+    if is_halden_error:
+        net = item_price_cents
+    else:
+        net = item_price_cents - 800
+
+    net_minus_previous = net - previous_refunds_cents
+    return max(0, min(net_minus_previous, max_refundable))
