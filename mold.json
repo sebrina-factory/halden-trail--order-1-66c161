@@ -8,10 +8,10 @@
   "currency": "USD",
   "amounts_in": "cents",
   "approval": {
-    "limit_cents": 25000,
+    "limit_cents": 15000,
     "limit_inclusive": false,
     "channel": "refund-approvals",
-    "source": "ask:tomas#6"
+    "source": "change:halden-change-1"
   },
   "rules": [
     {
@@ -19,27 +19,6 @@
       "when": "every delivery",
       "then": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
       "source": "order"
-    },
-    {
-      "id": "R1",
-      "title": "Return window",
-      "when": "Unused items in original condition returned within 30 days of delivery (day 0 is delivery day)",
-      "then": "Issue full refund to original payment method",
-      "numbers": {
-        "window_days": 30
-      },
-      "source": "ask:ivy#13"
-    },
-    {
-      "id": "R2",
-      "title": "Late returns",
-      "when": "Unused items returned between day 31 and day 60",
-      "then": "Issue store credit or exchange",
-      "numbers": {
-        "min_days": 31,
-        "max_days": 60
-      },
-      "source": "ask:ivy#11"
     },
     {
       "id": "R3",
@@ -81,6 +60,30 @@
       "when": "Injury/safety incident, legal threat, open payment dispute, or >3 returns in 90 days",
       "then": "Pass to team, make no refund decision",
       "source": "ask:rosa#2"
+    },
+    {
+      "id": "CHANGE-halden-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "source": "change:halden-change-1"
+    },
+    {
+      "id": "R1_holiday",
+      "when": "Orders delivered from November 15 to December 31",
+      "then": "Issue full refund to original payment method within 45 days",
+      "numbers": {
+        "window_days": 45
+      },
+      "source": "change:halden-change-1"
+    },
+    {
+      "id": "R2_holiday",
+      "when": "Store credit for late returns",
+      "then": "Get a 10% bonus on the credit amount, after the label fee",
+      "numbers": {
+        "bonus_percent": 10
+      },
+      "source": "change:halden-change-1"
     }
   ],
   "handoff": [
@@ -135,8 +138,14 @@
     "Confirm if '3 returns in 90 days' is a rolling window or calendar window (Rosa)",
     "Clarify if 'defective' requires proof (e.g., photo) before replacement (Ivy)"
   ],
-  "mold_version": 1,
+  "mold_version": 2,
   "order_id": "halden-order-1",
   "product_id": "halden-trail--order-1-66c161",
-  "checks": []
+  "checks": [],
+  "changes": [
+    {
+      "order_id": "halden-change-1",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+    }
+  ]
 }
